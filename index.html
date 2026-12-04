@@ -142,6 +142,9 @@ dialog{max-width:520px;width:calc(100% - 40px);border:1px solid var(--gold);bord
 @media (prefers-reduced-motion:reduce){.cd,.cd:hover{transition:none;transform:none}}
 @media (max-width:600px){.ctp{padding:64px 0 72px}.cc{margin-top:36px;gap:16px}}
 [style*="140E6F" i]{background-color:#00092c!important;border-top-color:rgba(255,255,255,.12)!important}
+.lang button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 8px 7px}
+.lang svg{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28);display:block}
+@media (max-width:600px){.lang svg{width:20px;height:14px}}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr);gap:20px 0}.acts{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
 #burger{display:block;margin-left:auto}.lang{order:3}
@@ -270,7 +273,12 @@ if(CONFIG.phone)cs.push([ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5
 cs.push([ic('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),"c_loc",t("loc")]);
 return `<section class="ctp"><div class="wrap"><h1>${t("pt_h")}</h1><div class="rule"></div><p>${t("ct_p")}</p><div class="cc">${cs.map(c=>`<div class="cd">${c[0]}<small>${t(c[1])}</small><div>${c[2]}</div></div>`).join("")}</div></div></section>`}
 };
-const langBtns=()=>LG.map((c,i)=>`<button data-l="${i}" aria-pressed="${i===L}" lang="${c}">${c==="ka"?"GE":c.toUpperCase()}</button>`).join("");
+const sv=b=>`<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">${b}</svg>`;
+const FL={en:sv('<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.6"/>'),
+it:sv('<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/>'),
+de:sv('<rect width="30" height="6.7" fill="#000"/><rect y="6.7" width="30" height="6.7" fill="#DD0000"/><rect y="13.4" width="30" height="6.6" fill="#FFCE00"/>'),
+ka:sv('<rect width="30" height="20" fill="#fff"/><path d="M15 0V20M0 10H30" stroke="#FF0000" stroke-width="4"/><g stroke="#FF0000" stroke-width="1.5"><path d="M7.5 2.2V7.8M4.7 5H10.3"/><path d="M22.5 2.2V7.8M19.7 5H25.3"/><path d="M7.5 12.2V17.8M4.7 15H10.3"/><path d="M22.5 12.2V17.8M19.7 15H25.3"/></g>')};
+const langBtns=()=>LG.map((c,i)=>`<button data-l="${i}" aria-pressed="${i===L}" lang="${c}">${c==="ka"?"GE":c.toUpperCase()}${FL[c]}</button>`).join("");
 function render(){
 document.documentElement.lang=LG[L];$("#lh").href=H("home");
 $("#nav").innerHTML=PAGES.map(p=>`<a href="${H(p)}" class="${p===pg?"on":""}" ${p===pg?'aria-current="page"':""}>${t("nav_"+p)}</a>`).join("");$("#hl").innerHTML=langBtns();
